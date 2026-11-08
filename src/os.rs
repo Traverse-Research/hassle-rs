@@ -3,6 +3,10 @@
 
 #[cfg(windows)]
 mod os_defs {
+    // The com crate's production registry helpers reference RegCreateKeyExA and friends.
+    #[link(name = "advapi32")]
+    extern "system" {}
+
     pub use winapi::shared::{
         ntdef::{HRESULT, LPCSTR, LPCWSTR, LPSTR, LPWSTR, WCHAR},
         wtypes::BSTR,
