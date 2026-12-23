@@ -99,11 +99,6 @@ interfaces! {
     }
 }
 
-// `com::class!` brings in `com`'s registry helpers (`RegCreateKeyExA` &c.), which the `com`
-// crate does not link itself.
-#[link(name = "advapi32")]
-extern "system" {}
-
 #[link(name = "ole32")]
 extern "system" {
     fn CoGetMalloc(context: u32, malloc: *mut Option<IMalloc>) -> HRESULT;
